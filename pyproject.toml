@@ -4,9 +4,10 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 authors = [
-    { name = "vipinbhagat123", email = "bhagatvipin59@gmail.com" }
+    { name = "Chetanbhagat21", email = "cbhagat191@gmail.com" }
 ]
 requires-python = ">=3.11"
+
 dependencies = [
     "asttokens>=3.0.2",
     "charset-normalizer>=3.5.1",
@@ -19,7 +20,14 @@ dependencies = [
     "langchain-text-splitters>=1.1.2",
     "pymupdf>=1.28.2",
     "pypdf>=6.16.1",
+    "sentence-transformers",
+    "faiss-cpu",
+    "chromadb",
+    "langchain-groq",
+    "python-dotenv",
+    "streamlit"
 ]
+
 
 [project.scripts]
 rag = "rag:main"
