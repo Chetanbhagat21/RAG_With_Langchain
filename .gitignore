@@ -14,7 +14,9 @@ wheels/
 .env.*
 
 # FAISS generated files
-faiss_store/
+!faiss_store/
+!faiss_store/faiss.index
+!faiss_store/metadata.pkl
 
 # Jupyter
 .ipynb_checkpoints/
