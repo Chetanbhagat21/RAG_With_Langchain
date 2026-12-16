@@ -17,8 +17,13 @@ class RAGSearch:
             self.vectorstore.build_from_documents(docs)
         else:
             self.vectorstore.load()
-        groq_api_key = ""
-        self.llm = ChatGroq(groq_api_key=groq_api_key, model_name=llm_model)
+        groq_api_key = os.getenv("GROQ_API_KEY")
+        if not groq_api_key:
+            raise ValueError("GROQ_API_KEY is missing. Please configure it in Streamlit Secrets.")
+        self.llm = ChatGroq(
+            groq_api_key=groq_api_key,
+            model_name=llm_model
+        )
         print(f"[INFO] Groq LLM initialized: {llm_model}")
 
     def search_and_summarize(self, query: str, top_k: int = 5) -> str:
